@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.title">Imed Amine Boulila · Portfolio</title>
+  <meta name="description" content="Design graphique · Ottawa" data-i18n-content="meta.description">
+  <meta name="theme-color" content="#151413">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+                   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
+  </script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script type="module" src="js/cans3d.js"></script>
+  <script type="module" src="js/pen-title.js"></script>
+</head>
+<body>
+
+  <!-- Sélecteur de langue, toujours visible -->
+  <header class="topbar">
+    <a class="topbar__mark" href="#accueil">IAB</a>
+    <div class="lang" role="group" aria-label="Choisir la langue" data-i18n-aria="ui.langSwitch">
+      <button type="button" data-lang="fr" lang="fr">FR</button>
+      <span aria-hidden="true">|</span>
+      <button type="button" data-lang="en" lang="en">EN</button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- Fil conducteur : dessiné par js/main.js -->
+    <svg class="thread" aria-hidden="true" focusable="false"></svg>
+
+    <!-- ============ 1. ACCUEIL ============ -->
+    <section class="hero" id="accueil" data-color="#2F86FF">
+      <!-- Les 8 tracés : leur forme est calculée par js/main.js pour passer sous « PORTFOLIO », jamais sur le texte -->
+      <svg class="hero__fan" aria-hidden="true" focusable="false">
+        <g class="fan sway">
+          <path class="neon" style="--c:#FF5A1F" pathLength="1"/>
+          <path class="neon" style="--c:#FFC93C" pathLength="1"/>
+          <path class="neon" style="--c:#2F86FF" pathLength="1"/>
+          <path class="neon" style="--c:#2BFFA0" pathLength="1"/>
+          <path class="neon" style="--c:#FFE29A" pathLength="1"/>
+          <path class="neon" style="--c:#FF2E5B" pathLength="1"/>
+          <path class="neon" style="--c:#FF9A4D" pathLength="1"/>
+          <path class="neon" style="--c:#FF7AB8" pathLength="1"/>
+        </g>
+        <!-- Point d’ancrage blanc et ses poignées -->
+        <g class="pen pen--white">
+          <line x1="-70" y1="0" x2="70" y2="0"/>
+          <circle cx="-70" cy="0" r="4"/>
+          <circle cx="70" cy="0" r="4"/>
+          <rect x="-5" y="-5" width="10" height="10"/>
+        </g>
+      </svg>
+
+      <h1 class="hero__title">
+        <span class="hero__outline" data-i18n="hero.title">PORTFOLIO</span>
+      </h1>
+
+      <div class="hero__id">
+        <p class="hero__name">
+          <span data-i18n="hero.first">Imed Amine</span>
+          <strong data-i18n="hero.last">Boulila</strong>
+        </p>
+        <p class="hero__role mono" data-i18n="hero.role">Designer graphique</p>
+        <p class="hero__place mono" data-i18n="hero.place">Design graphique · Ottawa</p>
+      </div>
+
+      <span class="hero__scroll" aria-hidden="true"></span>
+    </section>
+
+    <!-- ============ PROFIL ============ -->
+    <section class="profile" id="profil" data-color="#2F86FF" style="--c:#2F86FF">
+      <div class="profile__grid">
+        <div class="profile__intro project__head">
+          <h2 class="profile__title" data-thread-node><span data-i18n="pro.title">PROFIL</span>.</h2>
+          <p class="profile__hello mono" data-i18n="pro.hello">Je m’appelle Imed</p>
+          <p class="profile__text" data-i18n="pro.text">Je suis designer graphique, en formation au Collège La Cité, à Ottawa. Je travaille surtout l’identité visuelle, l’emballage et l’édition, mais aussi la typographie, le web et l’animation.</p>
+        </div>
+        <dl class="profile__facts project__head">
+          <div>
+            <dt class="mono" data-i18n="pro.eduTitle">Formation</dt>
+            <dd><span data-i18n="pro.edu1">Design graphique</span><br><span class="muted" data-i18n="pro.edu2">Collège La Cité, Ottawa</span></dd>
+          </div>
+          <div>
+            <dt class="mono" data-i18n="pro.langTitle">Langues</dt>
+            <dd data-i18n="pro.langs">Français · English · العربية</dd>
+          </div>
+        </dl>
+      </div>
+
+      <h3 class="soft__title mono" data-i18n="pro.softTitle">Logiciels</h3>
+      <ul class="soft">
+        <li class="soft__item" style="--g:#FF9A00" tabindex="0"><img src="assets/img/icon_ai.png" width="256" height="256" loading="lazy" decoding="async" alt="Illustrator"><span class="soft__name mono">Illustrator</span></li>
+        <li class="soft__item" style="--g:#31A8FF" tabindex="0"><img src="assets/img/icon_ps.png" width="256" height="256" loading="lazy" decoding="async" alt="Photoshop"><span class="soft__name mono">Photoshop</span></li>
+        <li class="soft__item" style="--g:#FF3366" tabindex="0"><img src="assets/img/icon_id.png" width="256" height="256" loading="lazy" decoding="async" alt="InDesign"><span class="soft__name mono">InDesign</span></li>
+        <li class="soft__item" style="--g:#D291FF" tabindex="0"><img src="assets/img/icon_ae.png" width="256" height="256" loading="lazy" decoding="async" alt="After Effects"><span class="soft__name mono">After Effects</span></li>
+        <li class="soft__item" style="--g:#4FC8FF" tabindex="0"><img src="assets/img/icon_lr.png" width="256" height="256" loading="lazy" decoding="async" alt="Lightroom"><span class="soft__name mono">Lightroom</span></li>
+        <li class="soft__item" style="--g:#1ABCFE" tabindex="0"><img src="assets/img/icon_figma.png" width="256" height="256" loading="lazy" decoding="async" alt="Figma"><span class="soft__name mono">Figma</span></li>
+      </ul>
+
+      <!-- Six tracés néon, un par logiciel -->
+      <svg class="soft-lines" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+        <path class="neon" style="--c:#FF9A00" d="M-40 90 C 300 20, 520 220, 820 140 S 1260 40, 1500 120"/>
+        <path class="neon" style="--c:#31A8FF" d="M-40 140 C 260 80, 560 260, 860 180 S 1240 90, 1500 170"/>
+        <path class="neon" style="--c:#FF3366" d="M-40 190 C 320 140, 540 300, 880 220 S 1280 140, 1500 215"/>
+        <path class="neon" style="--c:#D291FF" d="M-40 235 C 280 190, 600 330, 900 260 S 1250 190, 1500 260"/>
+        <path class="neon" style="--c:#4FC8FF" d="M-40 280 C 300 240, 620 350, 920 300 S 1270 240, 1500 300"/>
+        <path class="neon" style="--c:#1ABCFE" d="M-40 320 C 330 290, 640 370, 940 335 S 1290 290, 1500 335"/>
+      </svg>
+    </section>
+
+    <!-- ============ 01. ONZE ============ -->
+    <section class="project project--onze" id="onze" data-color="#FF5A1F" style="--c:#FF5A1F">
+      <header class="project__head">
+        <p class="project__num mono" data-thread-node>01</p>
+        <h2 class="project__name" data-i18n="onze.name">Onze</h2>
+        <p class="project__hook mono"><span data-i18n="onze.hook1">Une route, deux voies</span></p>
+        <ul class="project__kw mono">
+          <li data-i18n="onze.kw1">Identité visuelle</li>
+          <li data-i18n="onze.kw2">Image de marque</li>
+        </ul>
+        <div class="project__story">
+          <p data-i18n="onze.brief">Onze est une plateforme de covoiturage francophone pour le Nord de l’Ontario.</p>
+          <p data-i18n="onze.idea">Le symbole vient du tracé réel de la route 11, qui relie les communautés de Hearst à North Bay.</p>
+        </div>
+        <p class="project__note mono" data-i18n="onze.note">Projet scolaire, client fictif</p>
+      </header>
+
+      <!-- Animation au défilement : la carte, la route 11 qui s’illumine, puis le tracé
+           réel, simplifié, doublé, et le logo final (assets/3d/onze_*) -->
+      <div class="sticky-track onze-track">
+        <div class="sticky-stage">
+          <div class="onze-anim" role="img" aria-label="La route 11 sur la carte, puis le tracé simplifié et doublé" data-i18n-aria="onze.altProc">
+            <img class="onze-anim__map" src="assets/3d/onze_map.jpg" width="1033" height="833" loading="lazy" decoding="async" alt="">
+            <svg class="onze-anim__route" viewBox="0 0 1033 833" aria-hidden="true" focusable="false">
+              <path class="neon" style="--c:#FF5A1F" pathLength="1"
+                    d="M140 110 L205 128 L280 155 L345 180 L400 196 L438 222 L470 265 L500 305 L535 352 L562 402 L592 450 L598 500 L588 545 L586 595 L604 646"/>
+            </svg>
+            <img class="onze-anim__step" data-step="1" src="assets/3d/onze_step1.jpg" width="356" height="300" loading="lazy" decoding="async" alt="">
+            <img class="onze-anim__step" data-step="2" src="assets/3d/onze_step2.jpg" width="356" height="300" loading="lazy" decoding="async" alt="">
+            <img class="onze-anim__step" data-step="3" src="assets/3d/onze_step3.jpg" width="353" height="300" loading="lazy" decoding="async" alt="">
+            <!-- le symbole final en 3D (js/cans3d.js), reconstruit d’après onze_symbol.png -->
+            <div class="onze-anim__logo" data-scene="onze"><canvas class="cans3d__canvas"></canvas></div>
+          </div>
+          <ol class="steps mono" aria-hidden="true">
+            <li class="is-on">01</li><li>02</li><li>03</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- La carte d’affaires en 3D, recto et verso (js/cans3d.js) -->
+      <figure class="cans3d cans3d--card">
+        <div class="cans3d__stage" data-scene="card" role="img" aria-label="Cartes professionnelles Onze" data-i18n-aria="onze.altCards">
+          <canvas class="cans3d__canvas"></canvas>
+        </div>
+        <figcaption class="mono"><span data-i18n="onze.capCards">Cartes professionnelles</span> · <span class="cans3d__hint" data-i18n="ui.drag">Faites glisser pour tourner</span></figcaption>
+      </figure>
+
+      <div class="gallery">
+        <figure class="shot shot--inset reveal">
+          <img src="assets/img/onze_proc.jpg" width="1308" height="520" loading="lazy" decoding="async"
+               alt="La route 11 sur la carte, puis le tracé simplifié et doublé" data-i18n-alt="onze.altProc">
+          <figcaption class="mono" data-i18n="onze.capProc">Processus · la route 11 devient le symbole</figcaption>
+        </figure>
+        <figure class="shot shot--wide reveal">
+          <img src="assets/img/om_obj.jpg" width="2000" height="908" loading="lazy" decoding="async"
+               alt="Objets de la marque Onze" data-i18n-alt="onze.altObj">
+          <figcaption class="mono" data-i18n="onze.capObj">Objets de marque</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ 02. ÉCLIPSE ============ -->
+    <section class="project project--ecl" id="eclipse" data-color="#FFC93C" style="--c:#FFC93C">
+      <header class="project__head">
+        <p class="project__num mono" data-thread-node>02</p>
+        <h2 class="project__name" data-i18n="ecl.name">Éclipse</h2>
+        <p class="project__hook mono">
+          <span data-i18n="ecl.hook1">Trois phases.</span>
+          <span data-i18n="ecl.hook2">Une seule édition</span>
+        </p>
+        <ul class="project__kw mono">
+          <li data-i18n="ecl.kw1">Emballage</li>
+          <li data-i18n="ecl.kw2">Production imprimée</li>
+        </ul>
+        <div class="project__story">
+          <p data-i18n="ecl.brief">Le brief demandait le design d’une canette de bière artisanale en édition limitée.</p>
+          <p data-i18n="ecl.idea">J’avais carte blanche, alors j’ai poussé le projet plus loin : au lieu d’une seule canette, j’ai conçu une série de trois qui suit le cycle d’une éclipse.</p>
+        </div>
+      </header>
+
+      <!-- Animation : la lune passe de Penumbra à Umbra puis à Zenith -->
+      <div class="moon-track">
+        <div class="moon-stage">
+          <!-- Les lunes exactes des étiquettes (assets/3d/moon_*.png), reconstruites en particules -->
+          <div class="moon-wrap">
+            <canvas class="moon-glow" aria-hidden="true"></canvas>
+            <canvas class="moon-canvas" role="img" aria-label="Penumbra · Umbra · Zenith" data-i18n-aria="ecl.capCans"></canvas>
+          </div>
+          <ol class="moon-phases mono">
+            <li class="is-on" data-i18n="ecl.phase1">Penumbra</li>
+            <li data-i18n="ecl.phase2">Umbra</li>
+            <li data-i18n="ecl.phase3">Zenith</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- Les 3 canettes en 3D (js/cans3d.js) -->
+      <figure class="cans3d">
+        <div class="cans3d__stage" data-scene="cans" role="img" aria-label="Penumbra · Umbra · Zenith" data-i18n-aria="ecl.capCans">
+          <canvas class="cans3d__canvas"></canvas>
+        </div>
+        <figcaption class="mono"><span data-i18n="ecl.capCans">Penumbra · Umbra · Zenith</span> · <span class="cans3d__hint" data-i18n="ui.drag">Faites glisser pour tourner</span></figcaption>
+      </figure>
+
+      <!-- Le sous-verre seul, en 3D, qui montre son recto et son verso -->
+      <figure class="cans3d cans3d--coaster">
+        <div class="cans3d__stage" data-scene="coaster" role="img" aria-label="Sous-verre Éclipse recto verso" data-i18n-aria="ecl.altCoaster">
+          <canvas class="cans3d__canvas"></canvas>
+        </div>
+        <figcaption class="mono"><span data-i18n="ecl.capCoaster">Sous-verre recto verso</span> · <span class="cans3d__hint" data-i18n="ui.drag">Faites glisser pour tourner</span></figcaption>
+      </figure>
+    </section>
+
+    <!-- ============ 03. HORS CADRE ============ -->
+    <section class="project project--hc" id="hors-cadre" data-color="#FF6A2B" style="--c:#FF6A2B">
+      <header class="project__head">
+        <p class="project__num mono" data-thread-node>03</p>
+        <h2 class="project__name" data-i18n="hc.name">Hors Cadre</h2>
+        <p class="project__hook mono">
+          <span data-i18n="hc.hook1">L’œuvre qui déborde</span>
+          <span data-i18n="hc.hook2">de son cadre</span>
+        </p>
+        <ul class="project__kw mono">
+          <li data-i18n="hc.kw1">Image de marque</li>
+          <li data-i18n="hc.kw2">Animation</li>
+        </ul>
+        <div class="project__story">
+          <p data-i18n="hc.brief">Hors Cadre est un nouveau centre d’art immersif : installations interactives, projections, expériences sonores.</p>
+          <p data-i18n="hc.idea">J’ai exploré trois pistes et retenu le cadre décalé : deux cadres désalignés, l’orange s’ouvre sur un côté et une petite pièce s’en échappe.</p>
+        </div>
+      </header>
+
+      <!-- Le symbole en 3D : cadre blanc, cadre orange et la petite pièce qui sort (js/cans3d.js) -->
+      <figure class="hc3d">
+        <div class="hc3d__stage" data-scene="hc" role="img" aria-label="Logo Hors Cadre, version pour fond foncé" data-i18n-aria="hc.altLogo">
+          <canvas class="cans3d__canvas"></canvas>
+        </div>
+      </figure>
+
+      <!-- Vidéo After Effects : en boucle, sans le son -->
+      <div class="hc-solo">
+        <figure class="hc-video reveal">
+          <div class="hc-video__frame">
+            <video src="assets/video/animation.mp4" poster="assets/video/poster.jpg"
+                   muted loop playsinline preload="metadata" width="1200" height="675"
+                   aria-label="Logo et animation" data-i18n-aria="hc.capLogo"></video>
+            <button class="sound" type="button" aria-pressed="false"
+                    aria-label="Activer le son" data-i18n-aria="ui.soundOn">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M4 9h4l5-4v14l-5-4H4z"/>
+                <path class="sound__on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/>
+                <path class="sound__off" d="M16 9l6 6M22 9l-6 6"/>
+              </svg>
+            </button>
+          </div>
+          <figcaption class="mono" data-i18n="hc.capVideo">Animation · 10 s</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ 04. NURA ============ -->
+    <section class="project project--nura" id="nura" data-color="#2BFFA0" style="--c:#2BFFA0">
+      <header class="project__head">
+        <p class="project__num mono" data-thread-node>04</p>
+        <h2 class="project__name" data-i18n="nura.name">NURA</h2>
+        <p class="project__hook mono">
+          <span data-i18n="nura.hook1">Le soin,</span>
+          <span data-i18n="nura.hook2">dans sa forme essentielle</span>
+        </p>
+        <ul class="project__kw mono">
+          <li data-i18n="nura.kw1">Site web</li>
+          <li data-i18n="nura.kw2">Design adaptatif</li>
+        </ul>
+        <div class="project__story">
+          <p data-i18n="nura.brief">NURA est une marque de soins botaniques canadienne. J’ai conçu son site vitrine, de la page d’accueil aux fiches des produits vedettes.</p>
+          <p data-i18n="nura.idea">La direction artistique associe un vert profond, un crème doux et des titres à empattements en italique, pour un rendu naturel et haut de gamme.</p>
+        </div>
+      </header>
+
+      <!-- Défilement automatique dans un cadre d’ordinateur et un cadre de téléphone -->
+      <div class="devices reveal">
+        <div class="laptop">
+          <div class="laptop__screen">
+            <div class="scroller">
+              <div class="crop crop--desk" style="background-image:url(assets/img/nura_home_mk2.jpg)" role="img"
+                   aria-label="Page d’accueil NURA sur ordinateur et téléphone" data-i18n-aria="nura.altHome"></div>
+              <div class="crop crop--desk" style="background-image:url(assets/img/nura_prod_mk2.jpg)" role="img"
+                   aria-label="Page des produits NURA sur ordinateur et téléphone" data-i18n-aria="nura.altProd"></div>
+            </div>
+          </div>
+          <div class="laptop__base" aria-hidden="true"></div>
+        </div>
+        <div class="phone">
+          <div class="phone__screen">
+            <div class="scroller">
+              <div class="crop crop--phone" style="background-image:url(assets/img/nura_home_mk2.jpg)" aria-hidden="true"></div>
+              <div class="crop crop--phone" style="background-image:url(assets/img/nura_prod_mk2.jpg)" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="project__link"><a class="btn mono" href="https://nura-soins-botaniques.vercel.app" target="_blank" rel="noopener" data-i18n="nura.link">nura-soins-botaniques.vercel.app</a></p>
+    </section>
+
+    <!-- ============ 05. MISE EN BOUCHE ============ -->
+    <section class="project project--meb" id="mise-en-bouche" data-color="#FFE29A" style="--c:#FFE29A">
+      <header class="project__head">
+        <p class="project__num mono" data-thread-node>05</p>
+        <h2 class="project__name" data-i18n="meb.name">Mise en bouche</h2>
+        <p class="project__hook mono">
+          <span data-i18n="meb.hook1">Une classe, des recettes,</span>
+          <span data-i18n="meb.hook2">un seul livre</span>
+        </p>
+        <ul class="project__kw mono">
+          <li data-i18n="meb.kw1">Mise en page</li>
+          <li data-i18n="meb.kw2">Dessin vectoriel</li>
+        </ul>
+        <div class="project__story">
+          <p data-i18n="meb.brief">Mise en bouche réunit des recettes partagées par les étudiants de la classe, des soupes aux desserts. J’ai conçu seul toute la mise en page du livre, de la couverture aux pages intérieures.</p>
+          <p data-i18n="meb.idea">Je voulais un livre de recettes chic, presque luxueux, loin du format pratique habituel.</p>
+        </div>
+        <p class="project__note mono" data-i18n="meb.note">Photographies culinaires : banques d’images, utilisées dans un cadre scolaire.</p>
+      </header>
+
+      <!-- Livre : une seule séquence au défilement (zoom, pages qui tournent, 4e de couverture, dézoom).
+           Flèches, clavier ou glissement pour feuilleter à la main. -->
+      <div class="sticky-track meb-track">
+        <div class="sticky-stage">
+          <div class="flip">
+            <div class="book-cam">
+              <div class="book" role="region" aria-roledescription="flipbook" aria-label="Livre Mise en bouche, à feuilleter" data-i18n-aria="ui.book" tabindex="0"></div>
+            </div>
+            <div class="flip__ctrl">
+              <button class="flip__btn" type="button" data-dir="-1" aria-label="Page précédente" data-i18n-aria="ui.prev">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+              </button>
+              <span class="flip__count mono" aria-live="polite"></span>
+              <button class="flip__btn" type="button" data-dir="1" aria-label="Page suivante" data-i18n-aria="ui.next">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+            <p class="flip__cap mono"><span data-i18n="meb.capDigital">Version numérique</span> · <span data-i18n="meb.capBook">Livre complet · 17 pages</span></p>
+          </div>
+        </div>
+      </div>
+      <p class="project__link"><a class="btn mono" href="https://miseenbouche-livre.vercel.app" target="_blank" rel="noopener">miseenbouche-livre.vercel.app</a></p>
+    </section>
+
+    <!-- ============ 06. OLLO! ============ -->
+    <section class="project project--ollo" id="ollo" data-color="#FF2E5B" style="--c:#FF2E5B">
+      <header class="project__head">
+        <p class="project__num mono" data-thread-node>06</p>
+        <h2 class="project__name" data-i18n="ollo.name">OLLO!</h2>
+        <p class="project__hook mono"><span data-i18n="ollo.hook1">Un cercle et un trait</span></p>
+        <ul class="project__kw mono">
+          <li data-i18n="ollo.kw1">Typographie</li>
+          <li data-i18n="ollo.kw2">Typographie exploratoire</li>
+          <li data-i18n="ollo.kw3">104 caractères</li>
+        </ul>
+        <div class="project__story">
+          <p data-i18n="ollo.brief">OLLO! est une police de titrage géométrique et brute, faite pour des affiches et des logos qui se lisent de loin.</p>
+          <p data-i18n="ollo.idea">Toute la police repose sur deux éléments : un cercle parfait et un trait d’épaisseur constante.</p>
+        </div>
+        <p class="project__note mono" data-i18n="ollo.note">Projet scolaire · Tous droits réservés</p>
+      </header>
+
+      <!-- Les lettres se construisent à partir du cercle et du trait -->
+      <div class="ollo-build" aria-hidden="true">
+        <svg class="ollo-build__lines"></svg>
+        <span class="ollo-build__word">OLLO!</span>
+      </div>
+
+      <label class="ollo-try">
+        <span class="visually-hidden" data-i18n="ui.olloTry">Écrivez ici</span>
+        <input type="text" maxlength="40" autocomplete="off" spellcheck="false" placeholder="Écrivez ici" data-i18n-placeholder="ui.olloTry">
+      </label>
+
+      <div class="gallery">
+        <figure class="shot shot--wide reveal">
+          <img src="assets/img/ollo_letters.jpg" width="1800" height="749" loading="lazy" decoding="async"
+               alt="Les lettres de la police OLLO!" data-i18n-alt="ollo.altLetters">
+          <figcaption class="mono" data-i18n="ollo.capLetters">104 caractères</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ 07. L’ART DU CAFÉ ============ -->
+    <section class="project project--cafe" id="art-du-cafe" data-color="#FF9A4D" style="--c:#FF9A4D">
+      <header class="project__head">
+        <p class="project__num mono" data-thread-node>07</p>
+        <h2 class="project__name" data-i18n="cafe.name">L’Art du Café</h2>
+        <p class="project__hook mono"><span data-i18n="cafe.hook1">Du grain à la tasse</span></p>
+        <ul class="project__kw mono">
+          <li data-i18n="cafe.kw1">Dépliant</li>
+          <li data-i18n="cafe.kw2">Imagerie numérique</li>
+        </ul>
+        <div class="project__story">
+          <p data-i18n="cafe.brief">Un dépliant pour un torréfacteur de café de spécialité à Montréal.</p>
+          <p data-i18n="cafe.idea">L’extérieur est sombre et intense, comme un espresso. L’intérieur passe à des tons crème et caramel qui rappellent la tasse servie.</p>
+        </div>
+        <p class="project__note mono" data-i18n="cafe.note">Photographies : banques d’images, utilisées dans un cadre scolaire.</p>
+      </header>
+
+      <!-- Le dépliant en 3D, recto (cafe_fe) et verso (cafe_fi) : il s’ouvre, se referme, et on peut le retourner (js/cans3d.js) -->
+      <figure class="cans3d cans3d--cafe">
+        <div class="cans3d__stage" data-scene="cafe" role="img" aria-label="Intérieur du dépliant à plat : philosophie, origines et savoir-faire" data-i18n-aria="cafe.altFlat">
+          <canvas class="cans3d__canvas"></canvas>
+        </div>
+        <figcaption class="mono"><span data-i18n="cafe.capOut">Extérieur · couverture et dos</span> · <span data-i18n="cafe.capIn">Intérieur · trois volets</span> · <span class="cans3d__hint" data-i18n="ui.drag">Faites glisser pour tourner</span></figcaption>
+      </figure>
+    </section>
+
+    <!-- ============ 08. CHARLOTTE MACARONS ============ -->
+    <section class="project project--cm" id="charlotte-macarons" data-color="#FF7AB8" style="--c:#FF7AB8">
+      <header class="project__head">
+        <p class="project__num mono" data-thread-node>08</p>
+        <h2 class="project__name" data-i18n="cm.name">Charlotte Macarons</h2>
+        <p class="project__hook mono"><span data-i18n="cm.hook1">Élégante et douce</span></p>
+        <ul class="project__kw mono">
+          <li data-i18n="cm.kw1">Papeterie</li>
+          <li data-i18n="cm.kw2">Techniques de prépresse</li>
+          <li data-i18n="cm.kw3">2025</li>
+        </ul>
+        <div class="project__story">
+          <p data-i18n="cm.brief">Une gamme de papeterie pour une pâtisserie de macarons existante : enveloppe, cartes professionnelles pour trois membres de l’équipe et bon de commande.</p>
+          <p data-i18n="cm.idea">J’ai conçu la mise en page de l’enveloppe, des cartes et du bon de commande, avec une bande rose et blanc qui revient sur chaque pièce pour relier l’ensemble.</p>
+        </div>
+        <p class="project__note mono" data-i18n="cm.note">Projet scolaire sur une marque existante (logo et palette fournis)</p>
+      </header>
+
+      <!-- Les pièces de papeterie glissent et se posent une à une -->
+      <figure class="stationery">
+        <div class="stationery__art">
+          <img class="stationery__base" src="assets/img/charlotte.jpg" width="1800" height="1344" loading="lazy" decoding="async"
+               alt="Papeterie Charlotte Macarons : enveloppe, cartes et bon de commande" data-i18n-alt="cm.alt">
+          <span class="piece piece--env" aria-hidden="true"><img class="piece__img piece__img--flat" src="assets/3d/charlotte_enveloppe.jpg" width="2850" height="1238" loading="lazy" decoding="async" alt="" aria-hidden="true"></span>
+          <span class="piece piece--c1" aria-hidden="true"><img class="piece__img piece__img--flat" src="assets/3d/charlotte_carte_recto.jpg" width="2100" height="1200" loading="lazy" decoding="async" alt="" aria-hidden="true"></span>
+          <span class="piece piece--c2" aria-hidden="true"><img class="piece__img piece__img--flat" src="assets/3d/charlotte_carte_proprietaire.jpg" width="2100" height="1200" loading="lazy" decoding="async" alt="" aria-hidden="true"></span>
+          <span class="piece piece--c3" aria-hidden="true"><img class="piece__img piece__img--flat" src="assets/3d/charlotte_carte_directeur.jpg" width="2100" height="1200" loading="lazy" decoding="async" alt="" aria-hidden="true"></span>
+          <span class="piece piece--form" aria-hidden="true"><img class="piece__img piece__img--flat" src="assets/3d/charlotte_bon_commande.jpg" width="2273" height="2921" loading="lazy" decoding="async" alt="" aria-hidden="true"></span>
+        </div>
+        <figcaption class="mono" data-i18n="cm.cap">La gamme complète</figcaption>
+      </figure>
+      <!-- fin du fil conducteur : il s’efface ici, avant le contact -->
+      <div class="thread-stop" data-thread-node data-thread-fade aria-hidden="true"></div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="contact" id="contact" data-color="#2F86FF" style="--c:#2F86FF">
+      <!-- Les 8 tracés convergent sous le titre : forme calculée par js/main.js dans la bande vide -->
+      <svg class="contact__lines" aria-hidden="true" focusable="false">
+        <g class="converge">
+          <path class="neon" style="--c:#FF5A1F" pathLength="1"/>
+          <path class="neon" style="--c:#FFC93C" pathLength="1"/>
+          <path class="neon" style="--c:#2F86FF" pathLength="1"/>
+          <path class="neon" style="--c:#2BFFA0" pathLength="1"/>
+          <path class="neon" style="--c:#FFE29A" pathLength="1"/>
+          <path class="neon" style="--c:#FF2E5B" pathLength="1"/>
+          <path class="neon" style="--c:#FF9A4D" pathLength="1"/>
+          <path class="neon" style="--c:#FF7AB8" pathLength="1"/>
+        </g>
+        <g class="pen pen--end">
+          <line x1="-70" y1="0" x2="70" y2="0"/>
+          <circle cx="-70" cy="0" r="4"/>
+          <circle cx="70" cy="0" r="4"/>
+          <rect x="-5" y="-5" width="10" height="10"/>
+        </g>
+      </svg>
+
+      <h2 class="contact__title">
+        <span class="contact__l1" data-i18n="ct.title1">Parlons de votre</span>
+        <span class="contact__l2" data-i18n="ct.title2">prochain projet</span>
+      </h2>
+
+      <div class="contact__band" aria-hidden="true"></div>
+
+      <dl class="contact__info">
+        <div>
+          <dt class="mono" data-i18n="ct.emailLabel">Courriel</dt>
+          <dd><a href="mailto:imed.boulila@hotmail.com">imed.boulila@hotmail.com</a></dd>
+        </div>
+        <div>
+          <dt class="mono" data-i18n="ct.cityLabel">Basé à</dt>
+          <dd data-i18n="ct.city">Ottawa (Ontario)</dd>
+        </div>
+      </dl>
+
+      <footer class="contact__foot mono">
+        <span>Imed Amine Boulila</span>
+      </footer>
+    </section>
+
+    <div class="thread-end" aria-hidden="true"></div>
+  </main>
+
+</body>
+</html>
